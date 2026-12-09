@@ -1,0 +1,131 @@
+
+-- DEMON CYBER | INFINITE VISUAL LOADER
+-- Place inside StarterPlayerScripts as a LocalScript
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "DemonInfiniteLoader"
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local bg = Instance.new("Frame")
+bg.Size = UDim2.fromScale(1,1)
+bg.BackgroundColor3 = Color3.fromRGB(2,8,20)
+bg.Parent = gui
+
+local panel = Instance.new("Frame")
+panel.Size = UDim2.fromScale(.86,.72)
+panel.Position = UDim2.fromScale(.07,.14)
+panel.BackgroundColor3 = Color3.fromRGB(5,18,38)
+panel.Parent = bg
+
+Instance.new("UICorner",panel).CornerRadius = UDim.new(0,16)
+
+local border = Instance.new("UIStroke")
+border.Color = Color3.fromRGB(0,160,255)
+border.Thickness = 2
+border.Parent = panel
+
+local function makeLabel(text,pos,size,color)
+    local l = Instance.new("TextLabel")
+    l.BackgroundTransparency = 1
+    l.Position = pos
+    l.Size = size
+    l.Text = text
+    l.TextColor3 = color
+    l.Font = Enum.Font.GothamBold
+    l.TextScaled = true
+    l.Parent = panel
+    return l
+end
+
+makeLabel("DEMON // CYBER SYSTEM",
+    UDim2.fromScale(.06,.08),
+    UDim2.fromScale(.88,.15),
+    Color3.fromRGB(0,190,255))
+
+makeLabel("INITIALIZING VISUAL MODULE",
+    UDim2.fromScale(.06,.28),
+    UDim2.fromScale(.88,.09),
+    Color3.fromRGB(170,210,255))
+
+local percent = makeLabel("0%",
+    UDim2.fromScale(.06,.42),
+    UDim2.fromScale(.88,.18),
+    Color3.fromRGB(0,220,255))
+
+local track = Instance.new("Frame")
+track.Position = UDim2.fromScale(.08,.66)
+track.Size = UDim2.fromScale(.84,.055)
+track.BackgroundColor3 = Color3.fromRGB(15,35,60)
+track.Parent = panel
+
+Instance.new("UICorner",track).CornerRadius = UDim.new(1,0)
+
+local fill = Instance.new("Frame")
+fill.Size = UDim2.fromScale(0,1)
+fill.BackgroundColor3 = Color3.fromRGB(0,170,255)
+fill.Parent = track
+
+Instance.new("UICorner",fill).CornerRadius = UDim.new(1,0)
+
+local status = makeLabel("SYSTEM STARTING...",
+    UDim2.fromScale(.08,.76),
+    UDim2.fromScale(.84,.1),
+    Color3.fromRGB(100,190,255))
+
+local messages = {
+    "INITIALIZING VISUAL MODULE...",
+    "CHECKING SYSTEM COMPONENTS...",
+    "LOADING CYBER INTERFACE...",
+    "SYNCHRONIZING MODULES...",
+    "PREPARING DEMON GUI..."
+}
+
+local current = 0
+local messageIndex = 1
+
+task.spawn(function()
+    while gui.Parent do
+        current = math.min(current + 1,98)
+
+        percent.Text = current .. "%"
+        
+        TweenService:Create(
+            fill,
+            TweenInfo.new(.15),
+            {Size = UDim2.fromScale(current/100,1)}
+        ):Play()
+
+        status.Text = messages[messageIndex]
+        messageIndex = messageIndex % #messages + 1
+
+        if current < 98 then
+            task.wait(.12)
+        else
+            status.Text = "PROCESSING... PLEASE WAIT"
+            task.wait(.5)
+        end
+    end
+end)
+
+task.spawn(function()
+    while gui.Parent do
+        TweenService:Create(
+            border,
+            TweenInfo.new(1),
+            {Color = Color3.fromRGB(0,230,255)}
+        ):Play()
+        task.wait(1)
+
+        TweenService:Create(
+            border,
+            TweenInfo.new(1),
+            {Color = Color3.fromRGB(0,100,255)}
+        ):Play()
+        task.wait(1)
+    end
+end)
